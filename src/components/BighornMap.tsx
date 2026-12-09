@@ -124,11 +124,11 @@ export function BighornMap({
         attributionControl
         className="map"
       >
+        {/* Esri World Topo: keyless tiles (CARTO now shows an API-key watermark). */}
         <TileLayer
-          url="https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png"
-          attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors &copy; <a href="https://carto.com/attributions">CARTO</a>'
-          subdomains="abcd"
-          maxZoom={19}
+          url="https://server.arcgisonline.com/ArcGIS/rest/services/World_Topo_Map/MapServer/tile/{z}/{y}/{x}"
+          attribution='Tiles &copy; Esri &mdash; Esri, USGS, NOAA &middot; River &copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+          maxZoom={18}
         />
         {/* River highlight, styled like Map/Bighorn River in Figma: green buffer + blue channel */}
         <Polyline positions={BIGHORN_RIVER} pathOptions={{ color: '#cfe2b6', weight: 22, opacity: 0.75, lineCap: 'round', lineJoin: 'round', interactive: false }} />

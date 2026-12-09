@@ -61,7 +61,15 @@ export function ExplorePage() {
   const [toast, setToast] = useState(params.get('posted') === '1')
   const [sheet, setSheet] = useState<'peek' | 'full'>('peek')
   const railRef = useRef<HTMLDivElement>(null)
-  const [narrow] = useState(() => window.innerWidth < 1100)
+  // Keep the river clear of the search bar and card rail, scaled to the viewport so small windows still zoom in.
+  const [pad] = useState(() => {
+    const narrow = window.innerWidth < 1100
+    const h = window.innerHeight
+    return {
+      tl: (narrow ? [16, Math.min(150, h * 0.2)] : [40, Math.min(120, h * 0.14)]) as [number, number],
+      br: (narrow ? [16, Math.min(340, h * 0.4)] : [80, Math.min(300, h * 0.32)]) as [number, number],
+    }
+  })
 
   const selection: Sel = useMemo(() => {
     const p = params.get('pin')
@@ -158,7 +166,7 @@ export function ExplorePage() {
       </aside>
 
       <section className="map-area">
-        <BighornMap pins={pins} selectedId={selectedPinId === 'featured' ? 'featured' : selectedPinId} onSelect={(id) => (id.startsWith('access-') ? setFly(accesses.find((a) => `access-${a.name}` === id)?.pos) : select(id))} flyTo={fly} className="explore-map" bounds={DEMO_STRETCH} padTopLeft={narrow ? [16, 150] : [40, 120]} padBottomRight={narrow ? [16, 340] : [80, 300]} />
+        <BighornMap pins={pins} selectedId={selectedPinId === 'featured' ? 'featured' : selectedPinId} onSelect={(id) => (id.startsWith('access-') ? setFly(accesses.find((a) => `access-${a.name}` === id)?.pos) : select(id))} flyTo={fly} className="explore-map" bounds={DEMO_STRETCH} padTopLeft={pad.tl} padBottomRight={pad.br} />
 
         <div className="map-top">
           <form

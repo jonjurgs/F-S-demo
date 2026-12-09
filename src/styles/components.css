@@ -236,7 +236,7 @@ h3.section-label { font-size: 24px; }
 .pin-label.leaflet-tooltip::before { display: none; }
 .map-wrap { position: relative; width: 100%; height: 100%; }
 .map { width: 100%; height: 100%; background: var(--map-land); font-family: var(--font-sans); }
-.map .leaflet-tile-pane { filter: saturate(0.85) sepia(0.12); }
+.map .leaflet-tile-pane { filter: saturate(0.8) sepia(0.15) brightness(1.03); }
 .map-zoom {
   position: absolute; right: 24px; top: 50%; transform: translateY(-50%); z-index: 800; display: flex; flex-direction: column;
   background: #fff; border-radius: 4px; box-shadow: var(--shadow-card);
