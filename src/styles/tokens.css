@@ -1,0 +1,36 @@
+/* Design tokens from the Figma file variables ("F&S Color", "Layout · Breakpoints") and text styles. */
+:root {
+  --brand-orange: #de6433;
+  --brand-olive: #7e855e;
+  --brand-cream: #eae6d7;
+  --ink-900: #2f332c;
+  --ink-700: #4a4f46;
+  --text-primary: #1f1f1f;
+  --text-secondary: #6b6b6b;
+  --text-inverse: #ffffff;
+  --text-link: #1f6fb2;
+  --surface-white: #ffffff;
+  --surface-gray: #eeeeee;
+  --border-default: #d9d6cc;
+  --map-land: #efebdf;
+  --access-green: #4f8a3c;
+  --article-blue: #2a6fb5;
+
+  --font-sans: 'Arimo', 'Helvetica Neue', Arial, sans-serif;
+  --font-display: 'Barlow Condensed', 'Arial Narrow', sans-serif;
+  --font-serif: 'Tinos', 'Times New Roman', serif;
+
+  --shadow-card: 0 3px 10px rgba(0, 0, 0, 0.14);
+  --shadow-pop: 0 8px 28px rgba(0, 0, 0, 0.22);
+  --radius: 8px;
+
+  /* Breakpoint variables: Desktop 1440 / Tablet 768 / Mobile 390 */
+  --page-margin: 48px;
+  --nav-h: 72px;
+}
+@media (max-width: 1099px) {
+  :root { --page-margin: 32px; --nav-h: 64px; }
+}
+@media (max-width: 640px) {
+  :root { --page-margin: 16px; --nav-h: 56px; }
+}
